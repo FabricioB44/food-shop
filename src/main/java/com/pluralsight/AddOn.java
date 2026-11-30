@@ -7,7 +7,7 @@ public class AddOn {
         this.name = name;
     }
 
-    public String toString() {
+    public String getName() {
         return name;
     }
 }

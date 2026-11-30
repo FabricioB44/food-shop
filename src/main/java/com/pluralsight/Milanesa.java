@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public class Milanesa {
@@ -32,6 +33,14 @@ public class Milanesa {
 
     public boolean isSandwich() {
         return isSandwich;
+    }
+
+    public BigDecimal getPrice() {
+        BigDecimal price = new BigDecimal("0");
+        for (AddOn addOn : addOns) {
+            price = price.setScale(2, BigDecimal.ROUND_HALF_UP);
+        }
+        return price;
     }
 
     public void print() {
