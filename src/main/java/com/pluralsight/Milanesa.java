@@ -3,7 +3,7 @@ package com.pluralsight;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 
-public class Milanesa {
+public class Milanesa extends OrderItem {
     private String milanesaType;
     private int size;
     private ArrayList<AddOn> addOns = new ArrayList<>();

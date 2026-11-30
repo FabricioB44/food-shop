@@ -6,4 +6,9 @@ public class RegularTopping extends AddOn
     {
         super(name);
     }
+
+    @Override
+    public String toString() {;
+        return "Regular Topping: " + getName();
+    }
 }

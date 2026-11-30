@@ -6,4 +6,9 @@ public class Sauce extends AddOn
     {
         super(name);
     }
+
+    @Override
+    public String toString() {;
+        return "Sauce: " + getName();
+    }
 }
