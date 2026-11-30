@@ -1,4 +1,5 @@
 package com.pluralsight;
 
-public class AddOn {
+public abstract class AddOn {
+    String name;
 }
