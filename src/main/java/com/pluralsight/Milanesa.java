@@ -5,14 +5,17 @@ import java.util.ArrayList;
 public class Milanesa {
     private String milanesaType;
     private int size;
-    private ArrayList<AddOn> AddOns = new ArrayList<AddOn>();
+    private ArrayList<AddOn> addOns = new ArrayList<>();
     private boolean isSandwich;
 
-    Milanesa(String milanesaType, int size, boolean isSandwich, ArrayList<AddOn> AddOns) {
+    Milanesa(String milanesaType, int size, boolean isSandwich) {
         this.milanesaType = milanesaType;
         this.size = size;
-        this.AddOns = AddOns;
         this.isSandwich = isSandwich;
+    }
+
+    public void newAddOn(AddOn addOn) {
+        addOns.add(addOn);
     }
 
     public String getMilanesaType() {
@@ -24,10 +27,19 @@ public class Milanesa {
     }
 
     public ArrayList<AddOn> getAddOns() {
-        return AddOns;
+        return addOns;
     }
 
     public boolean isSandwich() {
         return isSandwich;
+    }
+
+    public void print() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Milanesa Type: " + milanesaType + "\n");
+        sb.append("Size: " + size + "\n");
+        sb.append("Add Ons: " + addOns.toString() + "\n");
+        sb.append("Sandwich: " + isSandwich + "\n");
+        System.out.println(sb);
     }
 }
