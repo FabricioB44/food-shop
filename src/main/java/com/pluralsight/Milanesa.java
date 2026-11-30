@@ -3,10 +3,10 @@ package com.pluralsight;
 import java.util.ArrayList;
 
 public class Milanesa {
-    String milanesaType;
-    int size;
-    ArrayList<AddOn> AddOns = new ArrayList<AddOn>();
-    boolean isSandwich;
+    private String milanesaType;
+    private int size;
+    private ArrayList<AddOn> AddOns = new ArrayList<AddOn>();
+    private boolean isSandwich;
 
     Milanesa(String milanesaType, int size, boolean isSandwich, ArrayList<AddOn> AddOns) {
         this.milanesaType = milanesaType;

@@ -1,5 +1,9 @@
 package com.pluralsight;
 
 public abstract class AddOn {
-    String name;
+    private String name;
+
+    public AddOn(String name) {
+        this.name = name;
+    }
 }

@@ -2,12 +2,12 @@ package com.pluralsight;
 
 import java.math.BigDecimal;
 
-public class PremiumA {
-    boolean isThereExtra;
-    int size;
+public class PremiumA extends PremiumTopping{
+    private boolean isThereExtra;
+    private int size;
 
-    public PremiumA(boolean isThereExtra, int size) {
-        this.isThereExtra = isThereExtra;
+    public PremiumA(String name, boolean isThereExtra, int size) {
+        super(name, isThereExtra);
         this.size = size;
     }
 

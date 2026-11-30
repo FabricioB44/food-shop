@@ -1,17 +1,14 @@
 package com.pluralsight;
 
-public class PremiumTopping {
-    boolean isThereExtra;
+public abstract class PremiumTopping extends AddOn {
+    private boolean isThereExtra;
 
-    PremiumTopping(boolean isThereExtra) {
+    PremiumTopping(String name, boolean isThereExtra) {
+        super(name);
         this.isThereExtra = isThereExtra;
     }
 
     public boolean getIsThereExtra() {
         return isThereExtra;
-    }
-
-    public String toString() {
-        return ("isThereExtra: " + isThereExtra);
     }
 }
