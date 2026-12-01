@@ -1,7 +1,6 @@
 package com.pluralsight;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 
 public class Drink extends OrderItem {
     private String drinkName;
@@ -22,6 +21,13 @@ public class Drink extends OrderItem {
             case 3 -> new BigDecimal("3.00");
             default -> price;
         };
+        price = price.multiply(BigDecimal.valueOf(amount));
+        price = price.setScale(2, BigDecimal.ROUND_HALF_UP);
         return price;
+    }
+
+    @Override
+    public void print() {
+        System.out.println("Drink: " + drinkName + " size: " + size + " amount: " + amount + " price: " + getPrice());
     }
 }

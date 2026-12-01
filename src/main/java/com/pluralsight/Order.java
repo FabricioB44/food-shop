@@ -6,10 +6,6 @@ import java.util.ArrayList;
 public class Order {
     private ArrayList<OrderItem> items = new ArrayList<OrderItem>();
 
-    Order(ArrayList<OrderItem> items) {
-        this.items = items;
-    }
-
     public void addItem(OrderItem item) {
         this.items.add(item);
     }
@@ -26,7 +22,10 @@ public class Order {
         items.clear();
     }
 
-    public String toString() {
-        return("test");
+    public void print() {
+        for (OrderItem item : items) {
+            item.print();
+        }
+        System.out.println("Total Order Price: " + getOrderTotal());
     }
 }

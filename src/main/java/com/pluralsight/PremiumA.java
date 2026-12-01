@@ -10,6 +10,7 @@ public class PremiumA extends PremiumTopping{
         this.size = size;
     }
 
+    @Override
     public BigDecimal getPrice() {
         BigDecimal price = new BigDecimal("0.00");
         price = switch (size) {

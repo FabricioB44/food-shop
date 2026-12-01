@@ -1,14 +1,21 @@
 package com.pluralsight;
 
-public class Sauce extends AddOn
-{
-    public Sauce(String name)
-    {
-        super(name);
+import java.math.BigDecimal;
+
+public class Sauce extends AddOn {
+    private String sauceName;
+
+    public Sauce(String sauceName) {
+        this.sauceName = sauceName;
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+        return new BigDecimal("0.00");
     }
 
     @Override
     public String toString() {;
-        return "Sauce: " + getName();
+        return "Sauce: " + sauceName;
     }
 }

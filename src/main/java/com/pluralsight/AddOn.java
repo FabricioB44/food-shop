@@ -1,13 +1,15 @@
 package com.pluralsight;
 
-public class AddOn {
-    private String name;
+import java.math.BigDecimal;
 
-    public AddOn(String name) {
-        this.name = name;
-    }
+public abstract class AddOn {
+    private String name;
 
     public String getName() {
         return name;
     }
+
+    public abstract BigDecimal getPrice();
+
+    public abstract String toString();
 }
