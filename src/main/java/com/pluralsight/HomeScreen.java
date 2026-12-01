@@ -19,6 +19,27 @@ public class HomeScreen {
             "Provolone"
     };
 
+    private static final String[] regularToppings = {
+            "Oregano",
+            "Cilantro",
+            "Parsley",
+            "Gremolata",
+            "Basil",
+            "Thyme",
+            "Rosemary",
+            "Lettuce",
+            "Lemon Juice"
+    };
+
+    private static final String[] sauces = {
+            "Chimichurri",
+            "Mayonnaise",
+            "Ketchup",
+            "Mustard",
+            "Golf Sauce",
+            "Tomato Sauce"
+    };
+
     public void display() {
         System.out.println("Welcome to the Food APP! What would you like to do?");
         System.out.println("1. New Order");
@@ -167,26 +188,32 @@ public class HomeScreen {
 
         Milanesa milanesa = new Milanesa(milanesaTypeInput, milanesaSizeInput, milanesaSandwichInput);
 
-        addPremiumToppingMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsA, "PremiumA" );
+        addOnMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsA, "PremiumA" );
     }
 
 
-    public void addPremiumToppingMenu(Scanner myScanner, Milanesa milanesa, int milanesaSizeInput, String[] toppingOptions, String toppingGroup) {
-        switch (toppingGroup) {
+    public void addOnMenu(Scanner myScanner, Milanesa milanesa, int milanesaSizeInput, String[] addOnList, String addOnType) {
+        switch (addOnType) {
             case "PremiumA" -> {
-                System.out.println("Select Premium Topping:");
+                System.out.println("Select Premium Toppings:");
             }
             case "PremiumB" -> {
-                System.out.println("Select Cheese Topping:");
+                System.out.println("Select Cheese Toppings:");
+            }
+            case "Regular" -> {
+                System.out.println("Select Regular Toppings:");
+            }
+            case "Sauces" -> {
+                System.out.println("Select Regular Toppings:");
             }
         }
 
 
-        for (int i = 0; i < toppingOptions.length; i++) {
-            System.out.println((i + 1) + ". " + toppingOptions[i]);
+        for (int i = 0; i < addOnList.length; i++) {
+            System.out.println((i + 1) + ". " + addOnList[i]);
         }
 
-        System.out.println((toppingOptions.length + 1) + ". None");
+        System.out.println((addOnList.length + 1) + ". None");
 
         System.out.println("0. Cancel Order");
 
@@ -202,13 +229,28 @@ public class HomeScreen {
                     return;
                 }
 
-                if (option >= 1 && option <= toppingOptions.length) {
-                    toppingInput = toppingOptions[option - 1];
+                if (option >= 1 && option <= addOnList.length) {
+                    toppingInput = addOnList[option - 1];
                     break;
                 }
 
-                if (option == toppingOptions.length + 1) {
-                    addPremiumToppingMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsB, "PremiumB");
+                if (option == addOnList.length + 1) {
+                    switch (addOnType) {
+                        case "PremiumA" -> {
+                            addOnMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsB, "PremiumB");
+                        }
+                        case "PremiumB" -> {
+                            addOnMenu(myScanner, milanesa, milanesaSizeInput, regularToppings, "Regular");
+                        }
+                        case "Regular" -> {
+                            addOnMenu(myScanner, milanesa, milanesaSizeInput, sauces, "Sauce");
+                        }
+                        case "Sauce" -> {
+                            milanesa.print();
+                            return;
+                        }
+                    }
+                    addOnMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsB, "PremiumB");
                 }
 
             } catch (NumberFormatException e) {
@@ -218,55 +260,57 @@ public class HomeScreen {
             System.out.println("Invalid option");
         }
 
-
-        System.out.println("Extra:");
-        System.out.println("1. Yes");
-        System.out.println("2. No");
-        System.out.println("0. Cancel Order");
-
-
         boolean isThereExtraInput = false;
 
-        isThereExtraLoop:
-        while (true) {
-            String input = myScanner.nextLine().trim();
 
-            switch (input.toUpperCase()) {
-                case "1" -> {
-                    isThereExtraInput = true;
-                    break isThereExtraLoop;
+        if (addOnType.equals("PremiumA") || addOnType.equals("PremiumB")) {
+            System.out.println("Extra:");
+            System.out.println("1. Yes");
+            System.out.println("2. No");
+            System.out.println("0. Cancel Order");
+
+            isThereExtraLoop:
+            while (true) {
+                String input = myScanner.nextLine().trim();
+
+                switch (input.toUpperCase()) {
+                    case "1" -> {
+                        isThereExtraInput = true;
+                        break isThereExtraLoop;
+                    }
+                    case "2" -> {
+                        break isThereExtraLoop;
+                    }
+                    case "0" -> {
+                        break isThereExtraLoop;
+                    }
+                    default -> System.out.println("Invalid option");
                 }
-                case "2" -> {
-                    break isThereExtraLoop;
-                }
-                case "0" -> {
-                    break isThereExtraLoop;
-                }
-                default -> System.out.println("Invalid option");
             }
         }
 
-        switch (toppingGroup) {
+        switch (addOnType) {
             case "PremiumA" -> {
                 milanesa.newAddOn(new PremiumA(toppingInput, isThereExtraInput, milanesaSizeInput));
-            }
-            case "PremiumB" -> {
-                milanesa.newAddOn(new PremiumB(toppingInput, isThereExtraInput, milanesaSizeInput));
-            }
-        }
-
-        switch (toppingGroup) {
-            case "PremiumA" -> {
                 System.out.println("Would you like to add another premium topping?");
             }
             case "PremiumB" -> {
+                milanesa.newAddOn(new PremiumB(toppingInput, isThereExtraInput, milanesaSizeInput));
                 System.out.println("Would you like to add another cheese topping?");
             }
+            case "Regular" -> {
+                milanesa.newAddOn(new RegularTopping(toppingInput));
+                System.out.println("Would you like to add another spice topping?");
+            }
+            case "Sauce" -> {
+                milanesa.newAddOn(new Sauce(toppingInput));
+                System.out.println("Would you like to add another sauce?");
+            }
         }
+
         System.out.println("1. Yes");
         System.out.println("2. No");
         System.out.println("0. Cancel Order");
-
 
 
         addAnotherLoop:
@@ -275,21 +319,33 @@ public class HomeScreen {
 
             switch (input.toUpperCase()) {
                 case "1" -> {
-                    switch (toppingGroup) {
+                    switch (addOnType) {
                         case "PremiumA" -> {
-                            addPremiumToppingMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsA, "PremiumA");
+                            addOnMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsA, "PremiumA");
                         }
                         case "PremiumB" -> {
-                            addPremiumToppingMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsB, "PremiumB");
+                            addOnMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsB, "PremiumB");
+                        }
+                        case "Regular" -> {
+                            addOnMenu(myScanner, milanesa, milanesaSizeInput, regularToppings, "Regular");
+                        }
+                        case "Sauce" -> {
+                            addOnMenu(myScanner, milanesa, milanesaSizeInput, sauces, "Sauce");
                         }
                     }
                 }
                 case "2" -> {
-                    switch (toppingGroup) {
+                    switch (addOnType) {
                         case "PremiumA" -> {
-                            addPremiumToppingMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsB, "PremiumB");
+                            addOnMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsB, "PremiumB");
                         }
                         case "PremiumB" -> {
+                            addOnMenu(myScanner, milanesa, milanesaSizeInput, regularToppings, "Regular");
+                        }
+                        case "Regular" -> {
+                            addOnMenu(myScanner, milanesa, milanesaSizeInput, sauces, "Sauce");
+                        }
+                        case "Sauce" -> {
                             break addAnotherLoop;
                         }
                     }
@@ -301,7 +357,6 @@ public class HomeScreen {
             }
         }
 
-        System.out.println("test");
         milanesa.print();
     }
 }
