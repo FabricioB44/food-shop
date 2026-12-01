@@ -14,7 +14,8 @@ public class HomeScreen {
 
     private static final String[] premiumToppingsB = {
             "Mozzarella",
-            "Blue Cheese",
+            "Parmesan",
+            "Cheddar",
             "Provolone"
     };
 
@@ -171,11 +172,21 @@ public class HomeScreen {
 
 
     public void addPremiumToppingMenu(Scanner myScanner, Milanesa milanesa, int milanesaSizeInput, String[] toppingOptions, String toppingGroup) {
-        System.out.println("Select Premium Topping:");
+        switch (toppingGroup) {
+            case "PremiumA" -> {
+                System.out.println("Select Premium Topping:");
+            }
+            case "PremiumB" -> {
+                System.out.println("Select Cheese Topping:");
+            }
+        }
+
 
         for (int i = 0; i < toppingOptions.length; i++) {
             System.out.println((i + 1) + ". " + toppingOptions[i]);
         }
+
+        System.out.println((toppingOptions.length + 1) + ". None");
 
         System.out.println("0. Cancel Order");
 
@@ -196,7 +207,12 @@ public class HomeScreen {
                     break;
                 }
 
+                if (option == toppingOptions.length + 1) {
+                    addPremiumToppingMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsB, "PremiumB");
+                }
+
             } catch (NumberFormatException e) {
+                System.out.println("Invalid option");
             }
 
             System.out.println("Invalid option");
@@ -230,9 +246,23 @@ public class HomeScreen {
             }
         }
 
-        milanesa.newAddOn(new PremiumA(toppingInput, isThereExtraInput, milanesaSizeInput));
+        switch (toppingGroup) {
+            case "PremiumA" -> {
+                milanesa.newAddOn(new PremiumA(toppingInput, isThereExtraInput, milanesaSizeInput));
+            }
+            case "PremiumB" -> {
+                milanesa.newAddOn(new PremiumB(toppingInput, isThereExtraInput, milanesaSizeInput));
+            }
+        }
 
-        System.out.println("Would you like to add another topping?");
+        switch (toppingGroup) {
+            case "PremiumA" -> {
+                System.out.println("Would you like to add another premium topping?");
+            }
+            case "PremiumB" -> {
+                System.out.println("Would you like to add another cheese topping?");
+            }
+        }
         System.out.println("1. Yes");
         System.out.println("2. No");
         System.out.println("0. Cancel Order");
@@ -244,9 +274,25 @@ public class HomeScreen {
             String input = myScanner.nextLine().trim();
 
             switch (input.toUpperCase()) {
-                case "1" -> addPremiumToppingMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsA, "PremiumA");
+                case "1" -> {
+                    switch (toppingGroup) {
+                        case "PremiumA" -> {
+                            addPremiumToppingMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsA, "PremiumA");
+                        }
+                        case "PremiumB" -> {
+                            addPremiumToppingMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsB, "PremiumB");
+                        }
+                    }
+                }
                 case "2" -> {
-                    break addAnotherLoop;
+                    switch (toppingGroup) {
+                        case "PremiumA" -> {
+                            addPremiumToppingMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsB, "PremiumB");
+                        }
+                        case "PremiumB" -> {
+                            break addAnotherLoop;
+                        }
+                    }
                 }
                 case "0" -> {
                     break addAnotherLoop;

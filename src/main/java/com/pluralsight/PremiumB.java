@@ -30,7 +30,7 @@ public class PremiumB extends PremiumTopping{
 
     @Override
     public String toString() {;
-        return "Premium A: " + getName() +
+        return "Premium B: " + getName() +
                 ", Extra: " + getIsThereExtra() +
                 ", Price: $" + getPrice();
     }
