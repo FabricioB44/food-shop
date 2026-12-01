@@ -54,14 +54,16 @@ public class HomeScreen {
     };
 
     public void display() {
-        System.out.println("Welcome to the Food APP! What would you like to do?");
-        System.out.println("1. New Order");
-        System.out.println("0. Exit");
+
 
         Scanner myScanner = new Scanner(System.in);
         boolean running = true;
 
         while (running) {
+            System.out.println("Welcome to the Food APP! What would you like to do?");
+            System.out.println("1. New Order");
+            System.out.println("0. Exit");
+
             String input = myScanner.nextLine().trim();
 
             switch (input.toUpperCase()) {
@@ -75,16 +77,18 @@ public class HomeScreen {
     }
 
     public void newOrder(Scanner myScanner) {
-        System.out.println("What would you like to order?");
-        System.out.println("1. Add Milanesa");
-        System.out.println("2. Add Drink");
-        System.out.println("3. Add Snack");
-        System.out.println("4. Checkout");
-        System.out.println("0. Cancel Order");
+        Order order = new Order();
 
-        boolean running = true;
 
-        while (running) {
+
+        while (true) {
+            System.out.println("What would you like to order?");
+            System.out.println("1. Add Milanesa");
+            System.out.println("2. Add Drink");
+            System.out.println("3. Add Snack");
+            System.out.println("4. Checkout");
+            System.out.println("0. Cancel Order");
+
             String input = myScanner.nextLine().trim();
 
             switch (input.toUpperCase()) {
@@ -92,7 +96,10 @@ public class HomeScreen {
                 case "2" -> addSideMenu(myScanner, drinkFlavors, "Drink");
                 case "3" -> addSideMenu(myScanner, snacks, "Snack");
 //                case "4" -> checkOutMenu();
-                case "0" -> running = false;
+                case "0" -> {
+                    System.out.println("Order cancelled.");
+                    return;
+                }
                 default -> System.out.println("Invalid option");
             }
         }
@@ -104,7 +111,7 @@ public class HomeScreen {
         System.out.println("2. Chicken");
         System.out.println("3. Lamb");
         System.out.println("4. Fillet");
-        System.out.println("0. Cancel Order");
+        System.out.println("0. Discard Milanesa");
 
 
         String milanesaTypeInput = "";
@@ -131,7 +138,8 @@ public class HomeScreen {
                     break milanesaTypeLoop;
                 }
                 case "0" -> {
-                    break milanesaTypeLoop;
+                    System.out.println("Milanesa discarded.");
+                    return;
                 }
                 default -> System.out.println("Invalid option");
             }
@@ -142,7 +150,7 @@ public class HomeScreen {
         System.out.println("1. Small");
         System.out.println("2. Medium");
         System.out.println("3. Large");
-        System.out.println("0. Cancel Order");
+        System.out.println("0. Discard Milanesa");
 
 
         int milanesaSizeInput = 0;
@@ -165,7 +173,8 @@ public class HomeScreen {
                     break milanesaSizeLoop;
                 }
                 case "0" -> {
-                    break milanesaSizeLoop;
+                    System.out.println("Milanesa discarded.");
+                    return;
                 }
                 default -> System.out.println("Invalid option");
             }
@@ -174,7 +183,7 @@ public class HomeScreen {
         System.out.println("Would you like it in a Sandwich?");
         System.out.println("1. Yes");
         System.out.println("2. No");
-        System.out.println("0. Cancel Order");
+        System.out.println("0. Discard Milanesa");
 
 
 
@@ -193,7 +202,8 @@ public class HomeScreen {
                     break milanesaSandwichLoop;
                 }
                 case "0" -> {
-                    break milanesaSandwichLoop;
+                    System.out.println("Milanesa discarded.");
+                    return;
                 }
                 default -> System.out.println("Invalid option");
             }
@@ -228,7 +238,7 @@ public class HomeScreen {
 
         System.out.println((addOnList.length + 1) + ". None");
 
-        System.out.println("0. Cancel Order");
+        System.out.println("0. Discard Milanesa");
 
         String toppingInput = null;
 
@@ -239,6 +249,7 @@ public class HomeScreen {
                 int option = Integer.parseInt(input);
 
                 if (option == 0) {
+                    System.out.println("Milanesa discarded.");
                     return;
                 }
 
@@ -280,7 +291,7 @@ public class HomeScreen {
             System.out.println("Extra:");
             System.out.println("1. Yes");
             System.out.println("2. No");
-            System.out.println("0. Cancel Order");
+            System.out.println("0. Discard Milanesa");
 
             isThereExtraLoop:
             while (true) {
@@ -295,7 +306,8 @@ public class HomeScreen {
                         break isThereExtraLoop;
                     }
                     case "0" -> {
-                        break isThereExtraLoop;
+                        System.out.println("Milanesa discarded.");
+                        return;
                     }
                     default -> System.out.println("Invalid option");
                 }
@@ -323,7 +335,7 @@ public class HomeScreen {
 
         System.out.println("1. Yes");
         System.out.println("2. No");
-        System.out.println("0. Cancel Order");
+        System.out.println("0. Discard Milanesa");
 
 
         addAnotherLoop:
@@ -364,7 +376,8 @@ public class HomeScreen {
                     }
                 }
                 case "0" -> {
-                    break addAnotherLoop;
+                    System.out.println("Milanesa discarded.");
+                    return;
                 }
                 default -> System.out.println("Invalid option");
             }
@@ -382,7 +395,7 @@ public class HomeScreen {
             System.out.println("1. Small");
             System.out.println("2. Medium");
             System.out.println("3. Large");
-            System.out.println("0. Cancel Order");
+            System.out.println("0. Discard Drink");
 
             while (true) {
                 String input = myScanner.nextLine().trim();
@@ -398,6 +411,7 @@ public class HomeScreen {
                         sizeInput = 3;
                     }
                     case "0" -> {
+                        System.out.println("Drink discarded.");
                         return;
                     }
                     default -> {
@@ -422,7 +436,14 @@ public class HomeScreen {
             System.out.println((i + 1) + ". " + extraList[i]);
         }
 
-        System.out.println("0. Cancel Order");
+        switch (extraType) {
+            case "Drink" -> {
+                System.out.println("0. Discard Drink");
+            }
+            case "Snack" -> {
+                System.out.println("0. Discard Snack");
+            }
+        }
 
         String userChoiceInput = null;
 
@@ -433,6 +454,14 @@ public class HomeScreen {
                 int option = Integer.parseInt(input);
 
                 if (option == 0) {
+                    switch (extraType) {
+                        case "Drink" -> {
+                            System.out.println("Drink discarded.");
+                        }
+                        case "Snack" -> {
+                            System.out.println("Snack discarded.");
+                        }
+                    }
                     return;
                 }
 
@@ -461,7 +490,15 @@ public class HomeScreen {
                     break;
                 }
 
-                System.out.println("Amount must be greater than 0.");
+                switch (extraType) {
+                    case "Drink" -> {
+                        System.out.println("Drink discarded.");
+                    }
+                    case "Snack" -> {
+                        System.out.println("Snack discarded.");
+                    }
+                }
+                return;
 
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input");
