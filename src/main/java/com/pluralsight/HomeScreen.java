@@ -40,6 +40,19 @@ public class HomeScreen {
             "Tomato Sauce"
     };
 
+    private static final String[] drinkFlavors = {
+            "Manaos Cola",
+            "Pritty Limon",
+            "Paso de los Toros",
+            "Crush Naranja"
+    };
+
+    private static final String[] snacks = {
+            "French Fries",
+            "Mashed Potatoes",
+            "Salad"
+    };
+
     public void display() {
         System.out.println("Welcome to the Food APP! What would you like to do?");
         System.out.println("1. New Order");
@@ -76,8 +89,8 @@ public class HomeScreen {
 
             switch (input.toUpperCase()) {
                 case "1" -> addMilanesaMenu(myScanner);
-//                case "2" -> addDrinkMenu();
-//                case "3" -> addSnackMenu();
+                case "2" -> addSideMenu(myScanner, drinkFlavors, "Drink");
+                case "3" -> addSideMenu(myScanner, snacks, "Snack");
 //                case "4" -> checkOutMenu();
                 case "0" -> running = false;
                 default -> System.out.println("Invalid option");
@@ -204,7 +217,7 @@ public class HomeScreen {
                 System.out.println("Select Regular Toppings:");
             }
             case "Sauces" -> {
-                System.out.println("Select Regular Toppings:");
+                System.out.println("Select Sauce:");
             }
         }
 
@@ -358,5 +371,112 @@ public class HomeScreen {
         }
 
         milanesa.print();
+    }
+
+    public void addSideMenu(Scanner myScanner, String[] extraList, String extraType) {
+
+        int sizeInput = 0;
+
+        if (extraType.equals("Drink")) {
+            System.out.println("Select Drink Size:");
+            System.out.println("1. Small");
+            System.out.println("2. Medium");
+            System.out.println("3. Large");
+            System.out.println("0. Cancel Order");
+
+            while (true) {
+                String input = myScanner.nextLine().trim();
+
+                switch (input) {
+                    case "1" -> {
+                        sizeInput = 1;
+                    }
+                    case "2" -> {
+                        sizeInput = 2;
+                    }
+                    case "3" -> {
+                        sizeInput = 3;
+                    }
+                    case "0" -> {
+                        return;
+                    }
+                    default -> {
+                        System.out.println("Invalid option");
+                        continue;
+                    }
+                }
+                break;
+            }
+        }
+
+        switch (extraType) {
+            case "Drink" -> {
+                System.out.println("Select Drink Flavor:");
+            }
+            case "Snack" -> {
+                System.out.println("Select Your Snack:");
+            }
+        }
+
+        for (int i = 0; i < extraList.length; i++) {
+            System.out.println((i + 1) + ". " + extraList[i]);
+        }
+
+        System.out.println("0. Cancel Order");
+
+        String userChoiceInput = null;
+
+        while (true) {
+            String input = myScanner.nextLine().trim();
+
+            try {
+                int option = Integer.parseInt(input);
+
+                if (option == 0) {
+                    return;
+                }
+
+                if (option >= 1 && option <= extraList.length) {
+                    userChoiceInput = extraList[option - 1];
+                    break;
+                }
+
+            } catch (NumberFormatException e) {
+                // ignore
+            }
+
+            System.out.println("Invalid option");
+        }
+
+        System.out.print("Select amount: ");
+        int amountInput;
+
+        while (true) {
+            String input = myScanner.nextLine().trim();
+
+            try {
+                amountInput = Integer.parseInt(input);
+
+                if (amountInput > 0) {
+                    break;
+                }
+
+                System.out.println("Amount must be greater than 0.");
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input");
+            }
+        }
+
+        switch (extraType) {
+            case "Drink" -> {
+                Drink drink = new Drink(userChoiceInput, sizeInput, amountInput);
+                drink.print();
+            }
+            case "Snack" -> {
+                Snack snack = new Snack(userChoiceInput, amountInput);
+                snack.print();
+            }
+        }
     }
 }
