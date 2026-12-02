@@ -93,8 +93,9 @@ public class HomeScreen {
                 case "1" -> addMilanesaMenu(myScanner);
                 case "2" -> addSideMenu(myScanner, drinkFlavors, "Drink");
                 case "3" -> addSideMenu(myScanner, snacks, "Snack");
-                case "4" -> checkOutMenu();
+                case "4" -> checkOutMenu(myScanner);
                 case "0" -> {
+                    order.cancelOrder();
                     System.out.println("Order cancelled.");
                     return;
                 }
@@ -524,11 +525,37 @@ public class HomeScreen {
     }
 
 
-    public void checkOutMenu() {
+    public void checkOutMenu(Scanner myScanner) {
         if (order.isEmpty()) {
             System.out.println("An empty order cannot be checked out!");
             return;
         }
+
         order.print();
+
+        while (true) {
+            System.out.println("Would you like to confirm your purchase?");
+            System.out.println("1. Confirm");
+            System.out.println("2. Go Back");
+            System.out.println("0. Cancel Order");
+
+            String input = myScanner.nextLine().trim();
+
+            switch (input.toUpperCase()) {
+                case "1" -> {
+                    System.out.println("Purchase confirmed. Thank you for shopping with us!");
+                    order.cancelOrder();
+                }
+                case "2" -> {
+                    return;
+                }
+                case "0" -> {
+                    order.cancelOrder();
+                    System.out.println("Order cancelled.");
+                    return;
+                }
+                default -> System.out.println("Invalid option");
+            }
+        }
     }
 }

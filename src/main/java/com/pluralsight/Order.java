@@ -2,6 +2,8 @@ package com.pluralsight;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Order {
     private ArrayList<OrderItem> items = new ArrayList<OrderItem>();
@@ -27,6 +29,11 @@ public class Order {
     }
 
     public void print() {
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        String formattedDate = now.format(formatter);
+
         StringBuilder milanesas = new StringBuilder();
         StringBuilder drinks = new StringBuilder();
         StringBuilder snacks = new StringBuilder();
@@ -53,6 +60,7 @@ public class Order {
 
         System.out.println("====================================");
         System.out.println("ORDER RECEIPT");
+        System.out.println("Date: " + formattedDate);
         System.out.println("====================================");
         System.out.println();
 
