@@ -13,21 +13,45 @@ public class Drink extends OrderItem {
         this.amount = amount;
     }
 
-    public BigDecimal getPrice() {
-        BigDecimal price = new BigDecimal("0.00");
-        price = switch (size) {
+    public BigDecimal getIndividualPrice() {
+        BigDecimal individualPrice = new BigDecimal("0.00");
+        individualPrice = switch (size) {
             case 1 -> new BigDecimal("2.00");
             case 2 -> new BigDecimal("2.50");
             case 3 -> new BigDecimal("3.00");
-            default -> price;
+            default -> individualPrice;
         };
+        return individualPrice;
+    }
+
+    public BigDecimal getPrice() {
+        BigDecimal price = getIndividualPrice();
         price = price.multiply(BigDecimal.valueOf(amount));
         price = price.setScale(2, BigDecimal.ROUND_HALF_UP);
         return price;
     }
 
     @Override
-    public void print() {
-        System.out.println("Drink: " + drinkName + " size: " + size + " amount: " + amount + " price: " + getPrice());
+    public String print() {
+        String sizeText = switch (size) {
+            case 1 -> "Small";
+            case 2 -> "Medium";
+            case 3 -> "Large";
+            default -> "Unknown";
+        };
+
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("  • ")
+                .append(drinkName)
+                .append(" ")
+                .append(sizeText)
+                .append(" ($")
+                .append(getIndividualPrice())
+                .append(") x")
+                .append(amount)
+                .append("\n");
+
+        return sb.toString();
     }
 }

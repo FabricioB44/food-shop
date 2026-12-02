@@ -11,5 +11,5 @@ public abstract class AddOn {
 
     public abstract BigDecimal getPrice();
 
-    public abstract String toString();
+    public abstract String print();
 }

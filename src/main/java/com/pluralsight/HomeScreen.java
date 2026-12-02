@@ -53,6 +53,8 @@ public class HomeScreen {
             "Salad"
     };
 
+    Order order = new Order();
+
     public void display() {
 
 
@@ -77,10 +79,6 @@ public class HomeScreen {
     }
 
     public void newOrder(Scanner myScanner) {
-        Order order = new Order();
-
-
-
         while (true) {
             System.out.println("What would you like to order?");
             System.out.println("1. Add Milanesa");
@@ -95,7 +93,7 @@ public class HomeScreen {
                 case "1" -> addMilanesaMenu(myScanner);
                 case "2" -> addSideMenu(myScanner, drinkFlavors, "Drink");
                 case "3" -> addSideMenu(myScanner, snacks, "Snack");
-//                case "4" -> checkOutMenu();
+                case "4" -> checkOutMenu();
                 case "0" -> {
                     System.out.println("Order cancelled.");
                     return;
@@ -210,6 +208,7 @@ public class HomeScreen {
         }
 
         Milanesa milanesa = new Milanesa(milanesaTypeInput, milanesaSizeInput, milanesaSandwichInput);
+
 
         addOnMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsA, "PremiumA" );
     }
@@ -384,6 +383,8 @@ public class HomeScreen {
         }
 
         milanesa.print();
+        order.addItem(milanesa);
+        newOrder(myScanner);
     }
 
     public void addSideMenu(Scanner myScanner, String[] extraList, String extraType) {
@@ -509,11 +510,25 @@ public class HomeScreen {
             case "Drink" -> {
                 Drink drink = new Drink(userChoiceInput, sizeInput, amountInput);
                 drink.print();
+                order.addItem(drink);
+                newOrder(myScanner);
             }
             case "Snack" -> {
                 Snack snack = new Snack(userChoiceInput, amountInput);
+
                 snack.print();
+                order.addItem(snack);
+                newOrder(myScanner);
             }
         }
+    }
+
+
+    public void checkOutMenu() {
+        if (order.isEmpty()) {
+            System.out.println("An empty order cannot be checked out!");
+            return;
+        }
+        order.print();
     }
 }

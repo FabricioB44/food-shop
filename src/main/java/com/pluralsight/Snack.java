@@ -11,15 +11,31 @@ public class Snack extends OrderItem {
         this.amount = amount;
     }
 
+    public BigDecimal getIndividualPrice() {
+        BigDecimal individualPrice = new BigDecimal("1.50");
+        return individualPrice;
+    }
+
     public BigDecimal getPrice() {
-        BigDecimal price = new BigDecimal("1.50");
+        BigDecimal price = getIndividualPrice();
         price = price.multiply(BigDecimal.valueOf(amount));
         price = price.setScale(2, BigDecimal.ROUND_HALF_UP);
         return price;
     }
 
     @Override
-    public void print() {
-        System.out.println("Snack: " + snackName + " amount: " + amount + " price: " + getPrice());
+    public String print() {
+
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("  • ")
+                .append(snackName)
+                .append(" ($")
+                .append(getIndividualPrice())
+                .append(") x")
+                .append(amount)
+                .append("\n");
+
+        return sb.toString();
     }
 }

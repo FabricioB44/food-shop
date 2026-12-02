@@ -29,9 +29,9 @@ public class PremiumA extends PremiumTopping{
     }
 
     @Override
-    public String toString() {;
-        return "Premium A: " + getName() +
-                ", Extra: " + getIsThereExtra() +
-                ", Price: $" + getPrice();
+    public String print() {;
+        return "  • " + getName()
+                + (getIsThereExtra() ? " w/ Extra" : "")
+                + " ($" + getPrice() + ")\n";
     }
 }

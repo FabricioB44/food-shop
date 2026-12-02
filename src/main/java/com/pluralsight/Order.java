@@ -18,14 +18,88 @@ public class Order {
         return total;
     }
 
-    public void cancelOrder(ArrayList<OrderItem> items) {
+    public boolean isEmpty() {
+        return items.isEmpty();
+    }
+
+    public void cancelOrder() {
         items.clear();
     }
 
     public void print() {
+        StringBuilder milanesas = new StringBuilder();
+        StringBuilder drinks = new StringBuilder();
+        StringBuilder snacks = new StringBuilder();
+
+        BigDecimal drinksTotal = BigDecimal.ZERO;
+        BigDecimal snacksTotal = BigDecimal.ZERO;
+
         for (OrderItem item : items) {
-            item.print();
+
+            if (item instanceof Milanesa) {
+                milanesas.append(item.print());
+            }
+
+            else if (item instanceof Drink) {
+                drinks.append(item.print());
+                drinksTotal = drinksTotal.add(item.getPrice());
+            }
+
+            else if (item instanceof Snack) {
+                snacks.append(item.print());
+                snacksTotal = snacksTotal.add(item.getPrice());
+            }
         }
-        System.out.println("Total Order Price: " + getOrderTotal());
+
+        System.out.println("====================================");
+        System.out.println("ORDER RECEIPT");
+        System.out.println("====================================");
+        System.out.println();
+
+
+
+        System.out.println("MILANESAS");
+        System.out.println("------------------------------------");
+        if (!milanesas.isEmpty()) {
+            System.out.println(milanesas);
+        } else {
+            System.out.println("  • None");
+            System.out.println("------------------------------------\n");
+        }
+
+
+
+        System.out.println("DRINKS");
+        System.out.println("------------------------------------");
+
+        if (!drinks.isEmpty()) {
+            System.out.println(drinks);
+            System.out.println("Drinks Total: $" + drinksTotal);
+        } else {
+            System.out.println("  • None");
+        }
+
+        System.out.println("------------------------------------");
+        System.out.println();
+
+
+        System.out.println("SNACKS");
+        System.out.println("------------------------------------");
+
+        if (!snacks.isEmpty()) {
+            System.out.println(snacks);
+            System.out.println("Snacks Total: $" + snacksTotal);
+        } else {
+            System.out.println("  • None");
+        }
+
+        System.out.println("------------------------------------");
+        System.out.println();
+
+        System.out.println("====================================");
+        System.out.println(
+                "ORDER TOTAL: $" + getOrderTotal());
+
+        System.out.println("====================================");
     }
 }

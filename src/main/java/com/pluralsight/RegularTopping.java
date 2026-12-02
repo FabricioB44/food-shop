@@ -3,11 +3,11 @@ package com.pluralsight;
 import java.math.BigDecimal;
 
 public class RegularTopping extends AddOn {
-    private String sauceName;
+    private String toppingName;
 
-    public RegularTopping(String sauceName)
+    public RegularTopping(String toppingName)
     {
-        this.sauceName = sauceName;
+        this.toppingName = toppingName;
     }
 
     @Override
@@ -16,8 +16,7 @@ public class RegularTopping extends AddOn {
     }
 
     @Override
-    public String toString() {
-        ;
-        return "Regular Topping: " + sauceName;
+    public String print() {;
+        return "  • " + toppingName + " ($" + getPrice() + ")\n";
     }
 }

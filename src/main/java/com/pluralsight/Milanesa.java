@@ -35,28 +35,86 @@ public class Milanesa extends OrderItem {
         return isSandwich;
     }
 
-    public BigDecimal getPrice() {
-        BigDecimal price = new BigDecimal("0");
-        price = switch (size) {
+    public BigDecimal getIndividualPrice() {
+        BigDecimal individualPrice = switch (size) {
             case 1 -> new BigDecimal("3.50");
             case 2 -> new BigDecimal("7.50");
             case 3 -> new BigDecimal("9.50");
-            default -> price;
+            default -> new BigDecimal("0.00");
         };
-        for (AddOn addOn : addOns) {
-            price = price.add(addOn.getPrice());
-        }
-        price = price.setScale(2, BigDecimal.ROUND_HALF_UP);
-        return price;
+        individualPrice = individualPrice.setScale(2, BigDecimal.ROUND_HALF_UP);
+        return individualPrice;
     }
 
-    public void print() {
+    public BigDecimal getPrice() {
+        BigDecimal totalPrice = getIndividualPrice();
+        for (AddOn addOn : addOns) {
+            totalPrice = totalPrice.add(addOn.getPrice());
+        }
+        totalPrice = totalPrice.setScale(2, BigDecimal.ROUND_HALF_UP);
+        return totalPrice;
+    }
+
+
+
+    public String print() {
+        String sizeText = switch (size) {
+            case 1 -> "Small";
+            case 2 -> "Medium";
+            case 3 -> "Large";
+            default -> "Unknown";
+        };
+
+
+        StringBuilder premiumA = new StringBuilder();
+        StringBuilder premiumB = new StringBuilder();
+        StringBuilder regular = new StringBuilder();
+        StringBuilder sauces = new StringBuilder();
+
+        for (AddOn addOn : addOns) {
+            if (addOn instanceof PremiumA premiumAItem) {
+                premiumA.append(premiumAItem.print());
+            }
+
+            else if (addOn instanceof PremiumB premiumBItem) {
+                premiumB.append(premiumBItem.print());
+            }
+
+            else if (addOn instanceof RegularTopping regularItem) {
+                regular.append(regularItem.print());
+            }
+
+            else if (addOn instanceof Sauce sauceItem) {
+                sauces.append(sauceItem.print());
+            }
+        }
+
         StringBuilder sb = new StringBuilder();
-        sb.append("Milanesa Type: " + milanesaType + "\n");
-        sb.append("Size: " + size + "\n");
-        sb.append("Add Ons: " + addOns.toString() + "\n");
-        sb.append("Sandwich: " + isSandwich + "\n");
-        sb.append("Total Milanesa Price: " + getPrice() + "\n");
-        System.out.println(sb);
+        sb.append(milanesaType).append(" Milanesa\n");
+        sb.append("  • Size: ")
+                .append(sizeText)
+                .append(" ($")
+                .append(getIndividualPrice())
+                .append(")\n");
+
+        sb.append("Premium Toppings:\n");
+        sb.append(premiumA.isEmpty() ? "  • None\n" : premiumA);
+
+        sb.append("Cheese Toppings:\n");
+        sb.append(premiumB.isEmpty() ? "  • None\n" : premiumB);
+
+        sb.append("Spice Toppings:\n");
+        sb.append(regular.isEmpty() ? "  • None\n" : regular);
+
+        sb.append("Sauces:\n");
+        sb.append(sauces.isEmpty() ? "  • None\n" : sauces);
+
+        sb.append("Sandwich: " + (isSandwich ? "\n  • Yes" : "\n  • No") + "\n");
+
+        sb.append("\nMilanesa Total: $")
+                .append(getPrice())
+                .append("\n");
+        sb.append("------------------------------------\n");
+        return sb.toString();
     }
 }

@@ -15,7 +15,7 @@ public class Sauce extends AddOn {
     }
 
     @Override
-    public String toString() {;
-        return "Sauce: " + sauceName;
+    public String print() {;
+        return "  • " + sauceName + " ($" + getPrice() + ")\n";
     }
 }

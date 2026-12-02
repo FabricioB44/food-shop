@@ -7,5 +7,7 @@ public class OrderItem {
         return(new BigDecimal(123));
     }
 
-    public void print() {}
+    public String print() {
+        return "";
+    }
 }
