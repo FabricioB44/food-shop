@@ -531,7 +531,7 @@ public class HomeScreen {
             return;
         }
 
-        order.print();
+        System.out.println(order.getReceipt());
 
         while (true) {
             System.out.println("Would you like to confirm your purchase?");

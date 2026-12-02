@@ -8,6 +8,10 @@ import java.time.format.DateTimeFormatter;
 public class Order {
     private ArrayList<OrderItem> items = new ArrayList<OrderItem>();
 
+    public ArrayList<OrderItem> getItems() {
+        return items;
+    }
+
     public void addItem(OrderItem item) {
         this.items.add(item);
     }
@@ -28,10 +32,13 @@ public class Order {
         items.clear();
     }
 
-    public void print() {
+    public String getReceipt() {
+
         LocalDateTime now = LocalDateTime.now();
+
         DateTimeFormatter formatter =
                 DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
         String formattedDate = now.format(formatter);
 
         StringBuilder milanesas = new StringBuilder();
@@ -58,56 +65,59 @@ public class Order {
             }
         }
 
-        System.out.println("====================================");
-        System.out.println("ORDER RECEIPT");
-        System.out.println("Date: " + formattedDate);
-        System.out.println("====================================");
-        System.out.println();
+        StringBuilder sb = new StringBuilder();
 
+        sb.append("====================================\n");
+        sb.append("ORDER RECEIPT\n");
+        sb.append("Date: ").append(formattedDate).append("\n");
+        sb.append("====================================\n\n");
 
+        sb.append("MILANESAS\n");
+        sb.append("------------------------------------\n");
 
-        System.out.println("MILANESAS");
-        System.out.println("------------------------------------");
         if (!milanesas.isEmpty()) {
-            System.out.println(milanesas);
+            sb.append(milanesas);
         } else {
-            System.out.println("  • None");
-            System.out.println("------------------------------------\n");
+            sb.append("  • None\n");
+            sb.append("------------------------------------\n");
         }
 
+        sb.append("\n");
 
-
-        System.out.println("DRINKS");
-        System.out.println("------------------------------------");
+        sb.append("DRINKS\n");
+        sb.append("------------------------------------\n");
 
         if (!drinks.isEmpty()) {
-            System.out.println(drinks);
-            System.out.println("Drinks Total: $" + drinksTotal);
+            sb.append(drinks);
+            sb.append("\nDrinks Total: $")
+                    .append(drinksTotal)
+                    .append("\n");
         } else {
-            System.out.println("  • None");
+            sb.append("  • None\n");
         }
 
-        System.out.println("------------------------------------");
-        System.out.println();
+        sb.append("------------------------------------\n\n");
 
-
-        System.out.println("SNACKS");
-        System.out.println("------------------------------------");
+        sb.append("SNACKS\n");
+        sb.append("------------------------------------\n");
 
         if (!snacks.isEmpty()) {
-            System.out.println(snacks);
-            System.out.println("Snacks Total: $" + snacksTotal);
+            sb.append(snacks);
+            sb.append("\nSnacks Total: $")
+                    .append(snacksTotal)
+                    .append("\n");
         } else {
-            System.out.println("  • None");
+            sb.append("  • None\n");
         }
 
-        System.out.println("------------------------------------");
-        System.out.println();
+        sb.append("------------------------------------\n\n");
 
-        System.out.println("====================================");
-        System.out.println(
-                "ORDER TOTAL: $" + getOrderTotal());
+        sb.append("====================================\n");
+        sb.append("ORDER TOTAL: $")
+                .append(getOrderTotal())
+                .append("\n");
+        sb.append("====================================\n");
 
-        System.out.println("====================================");
+        return sb.toString();
     }
 }
