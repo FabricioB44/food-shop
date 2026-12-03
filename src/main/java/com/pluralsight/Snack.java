@@ -25,7 +25,6 @@ public class Snack extends OrderItem {
 
     @Override
     public String print() {
-
         StringBuilder sb = new StringBuilder();
 
         sb.append("  • ")
@@ -35,6 +34,19 @@ public class Snack extends OrderItem {
                 .append(") x")
                 .append(amount)
                 .append("\n");
+
+        return sb.toString();
+    }
+
+    @Override
+    public String removePrint() {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append(snackName)
+                .append(" ($")
+                .append(getIndividualPrice())
+                .append(") x")
+                .append(amount);
 
         return sb.toString();
     }

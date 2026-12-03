@@ -7,6 +7,10 @@ public class OrderItem {
         return(new BigDecimal(123));
     }
 
+    public String removePrint() {
+        return "";
+    }
+
     public String print() {
         return "";
     }

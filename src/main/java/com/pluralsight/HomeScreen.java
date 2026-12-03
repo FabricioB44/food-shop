@@ -99,7 +99,7 @@ public class HomeScreen {
                 case "2" -> addSideMenu(myScanner, drinkFlavors, "Drink");
                 case "3" -> addSideMenu(myScanner, snacks, "Snack");
                 case "4" -> checkOutMenu(myScanner);
-//                case "5" -> removeItemMenu(myScanner);
+                case "5" -> removeItemMenu(myScanner);
                 case "0" -> {
                     order.clearOrder();
                     System.out.println("Order cancelled.");
@@ -692,6 +692,45 @@ public class HomeScreen {
                 }
                 default -> System.out.println("Invalid option");
             }
+        }
+    }
+
+    public void removeItemMenu(Scanner myScanner) {
+        if (order.isEmpty()) {
+            System.out.println("Order is already empty!");
+            return;
+        }
+
+        System.out.println("Select an item to remove:");
+        for (int i = 0; i < order.getItems().size(); i++) {
+            OrderItem item = order.getItems().get(i);
+            System.out.println((i + 1) + ". " + item.removePrint());
+        }
+        System.out.println("0. Go Back");
+
+        while (true) {
+            String input = myScanner.nextLine().trim();
+            try {
+                int option = Integer.parseInt(input);
+
+                if (option == 0) {
+                    return;
+                }
+
+                if (option >= 1 && option <= order.getItems().size()) {
+                    OrderItem removed = order.getItems().get(option - 1);
+
+                    order.removeItem(option - 1);
+
+                    System.out.println(removed.removePrint() + " removed.");
+                    return;
+                }
+
+            }
+            catch (NumberFormatException e) {
+                System.out.println("Invalid option");
+            }
+            System.out.println("Invalid option");
         }
     }
 }

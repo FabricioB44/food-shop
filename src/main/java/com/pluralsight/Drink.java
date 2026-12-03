@@ -54,4 +54,26 @@ public class Drink extends OrderItem {
 
         return sb.toString();
     }
+
+    @Override
+    public String removePrint() {
+        String sizeText = switch (size) {
+            case 1 -> "Small";
+            case 2 -> "Medium";
+            case 3 -> "Large";
+            default -> "Unknown";
+        };
+
+        StringBuilder sb = new StringBuilder();
+
+        sb.append(drinkName)
+                .append(" ")
+                .append(sizeText)
+                .append(" ($")
+                .append(getIndividualPrice())
+                .append(") x")
+                .append(amount);
+
+        return sb.toString();
+    }
 }

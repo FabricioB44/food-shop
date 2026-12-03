@@ -55,17 +55,8 @@ public class Milanesa extends OrderItem {
         return totalPrice;
     }
 
-
-
+    @Override
     public String print() {
-        String sizeText = switch (size) {
-            case 1 -> "Small";
-            case 2 -> "Medium";
-            case 3 -> "Large";
-            default -> "Unknown";
-        };
-
-
         StringBuilder premiumA = new StringBuilder();
         StringBuilder premiumB = new StringBuilder();
         StringBuilder regular = new StringBuilder();
@@ -88,6 +79,13 @@ public class Milanesa extends OrderItem {
                 sauces.append(sauceItem.print());
             }
         }
+
+        String sizeText = switch (size) {
+            case 1 -> "Small";
+            case 2 -> "Medium";
+            case 3 -> "Large";
+            default -> "Unknown";
+        };
 
         StringBuilder sb = new StringBuilder();
         sb.append(milanesaType).append(" Milanesa\n");
@@ -115,6 +113,26 @@ public class Milanesa extends OrderItem {
                 .append(getPrice())
                 .append("\n");
         sb.append("------------------------------------\n");
+        return sb.toString();
+    }
+
+    @Override
+    public String removePrint() {
+        StringBuilder sb = new StringBuilder();
+
+        String sizeText = switch (size) {
+            case 1 -> "Small";
+            case 2 -> "Medium";
+            case 3 -> "Large";
+            default -> "Unknown";
+        };
+
+        sb.append(milanesaType).append(" Milanesa ")
+                .append(sizeText)
+                .append(" ($")
+                .append(getIndividualPrice())
+                .append(")");
+
         return sb.toString();
     }
 }
