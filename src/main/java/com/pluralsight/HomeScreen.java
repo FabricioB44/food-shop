@@ -71,7 +71,10 @@ public class HomeScreen {
 
             switch (input.toUpperCase()) {
                 case "1" -> newOrder(myScanner);
-                case "0" -> running = false;
+                case "0" -> {
+                    myScanner.close();
+                    running = false;
+                }
                 default -> System.out.println("Invalid option");
             }
         }
@@ -86,6 +89,7 @@ public class HomeScreen {
             System.out.println("2. Add Drink");
             System.out.println("3. Add Snack");
             System.out.println("4. Checkout");
+            System.out.println("5. Remove Item");
             System.out.println("0. Cancel Order");
 
             String input = myScanner.nextLine().trim();
@@ -95,6 +99,7 @@ public class HomeScreen {
                 case "2" -> addSideMenu(myScanner, drinkFlavors, "Drink");
                 case "3" -> addSideMenu(myScanner, snacks, "Snack");
                 case "4" -> checkOutMenu(myScanner);
+//                case "5" -> removeItemMenu(myScanner);
                 case "0" -> {
                     order.clearOrder();
                     System.out.println("Order cancelled.");
@@ -106,6 +111,130 @@ public class HomeScreen {
     }
 
     public void addMilanesaMenu(Scanner myScanner) {
+        while (true) {
+            System.out.println("What would you like to do?:");
+            System.out.println("1. Build your own Milanesa");
+            System.out.println("2. Choose signature Milanesa");
+            System.out.println("0. Go Back");
+
+            String input = myScanner.nextLine().trim();
+
+            switch (input.toUpperCase()) {
+                case "1" -> {
+                    buildMilanesaMenu(myScanner);
+                }
+                case "2" -> {
+                    addSignatureMilanesaMenu(myScanner);
+                }
+                case "0" -> {
+                    return;
+                }
+                default -> System.out.println("Invalid option");
+            }
+        }
+    }
+
+    public void addSignatureMilanesaMenu(Scanner myScanner) {
+        int signatureMilanesaInput = 0;
+        int milanesaSizeInput = 0;
+
+        signatureMilanesaLoop:
+        while (true) {
+            System.out.println("Choose your signature Milanesa:");
+            System.out.println("1. Napolitana");
+            System.out.println("2. Al Caballo");
+            System.out.println("3. A la Fugazzeta");
+            System.out.println("4. Cheddar & Bacon");
+            System.out.println("5. Sanguche de Milanesa");
+            System.out.println("0. Discard Milanesa");
+
+            String input = myScanner.nextLine().trim();
+
+            switch (input.toUpperCase()) {
+                case "1","2","3","4","5" -> {
+                    signatureMilanesaInput = Integer.parseInt(input);
+                    break signatureMilanesaLoop;
+                }
+                case "0" -> {
+                    System.out.println("Milanesa discarded.");
+                    return;
+                }
+                default -> System.out.println("Invalid option");
+            }
+        }
+
+        milanesaSizeLoop:
+        while (true) {
+            System.out.println("Select size:");
+            System.out.println("1. Small");
+            System.out.println("2. Medium");
+            System.out.println("3. Large");
+            System.out.println("0. Discard Milanesa");
+
+            String input = myScanner.nextLine().trim();
+
+            switch (input.toUpperCase()) {
+                case "1","2","3" -> {
+                    milanesaSizeInput = Integer.parseInt(input);
+                    break milanesaSizeLoop;
+                }
+                case "0" -> {
+                    System.out.println("Milanesa discarded.");
+                    return;
+                }
+                default -> System.out.println("Invalid option");
+            }
+        }
+
+        Milanesa signatureMilanesa = null;
+
+        switch (signatureMilanesaInput) {
+            case 1 -> {
+                signatureMilanesa = new MilanesaNapolitana(milanesaSizeInput);
+            }
+            case 2 -> {
+                signatureMilanesa = new MilanesaAlCaballo(milanesaSizeInput);
+            }
+            case 3 -> {
+                signatureMilanesa = new MilanesaALaFugazzeta(milanesaSizeInput);
+            }
+            case 4 -> {
+                signatureMilanesa = new MilanesaCheddarAndBacon(milanesaSizeInput);
+            }
+            case 5 -> {
+                signatureMilanesa = new SangucheDeMilanesa(milanesaSizeInput);
+            }
+            default -> System.out.println("Error occurred.");
+        }
+
+        addOnsOptionLoop:
+        while (true) {
+            System.out.println("Would you like to add any extra toppings?:");
+            System.out.println("1. Yes");
+            System.out.println("2. No");
+            System.out.println("0. Discard Milanesa");
+
+            String input = myScanner.nextLine().trim();
+
+            switch (input.toUpperCase()) {
+                case "1" -> {
+                    addOnMenu(myScanner, signatureMilanesa, milanesaSizeInput, premiumToppingsA, "PremiumA" );
+                }
+                case "2" -> {
+                    order.addItem(signatureMilanesa);
+                    System.out.println("Milanesa added to order.");
+                    newOrder(myScanner);
+                }
+                case "0" -> {
+                    System.out.println("Milanesa discarded.");
+                    return;
+                }
+                default -> System.out.println("Invalid option");
+            }
+        }
+    }
+
+    public void buildMilanesaMenu(Scanner myScanner) {
         System.out.println("Select your Milanesa type:");
         System.out.println("1. Beef");
         System.out.println("2. Chicken");
@@ -386,6 +515,7 @@ public class HomeScreen {
 
         milanesa.print();
         order.addItem(milanesa);
+        System.out.println("Milanesa added to order.");
         newOrder(myScanner);
     }
 
@@ -513,13 +643,14 @@ public class HomeScreen {
                 Drink drink = new Drink(userChoiceInput, sizeInput, amountInput);
                 drink.print();
                 order.addItem(drink);
+                System.out.println("Drink added to order.");
                 newOrder(myScanner);
             }
             case "Snack" -> {
                 Snack snack = new Snack(userChoiceInput, amountInput);
-
                 snack.print();
                 order.addItem(snack);
+                System.out.println("Snack added to order.");
                 newOrder(myScanner);
             }
         }
@@ -549,6 +680,7 @@ public class HomeScreen {
                     System.out.println("Purchase confirmed. Thank you for shopping with us!");
                     ReceiptFileManager.saveReceipt(order, receiptTime);
                     order.clearOrder();
+                    return;
                 }
                 case "2" -> {
                     return;

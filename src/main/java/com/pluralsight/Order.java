@@ -16,6 +16,12 @@ public class Order {
         this.items.add(item);
     }
 
+    public void removeItem(int index) {
+        if (index >= 0 && index < items.size()) {
+            items.remove(index);
+        }
+    }
+
     public BigDecimal getOrderTotal() {
         BigDecimal total = new BigDecimal(0);
         for (OrderItem item : items) {
