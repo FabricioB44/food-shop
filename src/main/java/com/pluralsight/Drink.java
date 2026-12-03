@@ -2,7 +2,7 @@ package com.pluralsight;
 
 import java.math.BigDecimal;
 
-public class Drink extends OrderItem {
+public class Drink implements OrderItem {
     private String drinkName;
     private int size;
     private int amount;

@@ -3,10 +3,9 @@ package com.pluralsight;
 import java.math.BigDecimal;
 
 public class Sauce extends AddOn {
-    private String sauceName;
 
     public Sauce(String sauceName) {
-        this.sauceName = sauceName;
+        super(sauceName);
     }
 
     @Override
@@ -15,7 +14,7 @@ public class Sauce extends AddOn {
     }
 
     @Override
-    public String print() {;
-        return "  • " + sauceName + " ($" + getPrice() + ")\n";
+    public String print() {
+        return "  • " + getName() + " ($" + getPrice() + ")\n";
     }
 }

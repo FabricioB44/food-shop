@@ -356,7 +356,7 @@ public class HomeScreen {
             case "Regular" -> {
                 System.out.println("Select Regular Toppings:");
             }
-            case "Sauces" -> {
+            case "Sauce" -> {
                 System.out.println("Select Sauce:");
             }
         }
@@ -392,19 +392,22 @@ public class HomeScreen {
                     switch (addOnType) {
                         case "PremiumA" -> {
                             addOnMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsB, "PremiumB");
+                            return;
                         }
                         case "PremiumB" -> {
                             addOnMenu(myScanner, milanesa, milanesaSizeInput, regularToppings, "Regular");
+                            return;
                         }
                         case "Regular" -> {
                             addOnMenu(myScanner, milanesa, milanesaSizeInput, sauces, "Sauce");
-                        }
-                        case "Sauce" -> {
-                            milanesa.print();
                             return;
                         }
+                        case "Sauce" -> {
+                            order.addItem(milanesa);
+                            System.out.println("Milanesa added to order.");
+                            newOrder(myScanner);
+                        }
                     }
-                    addOnMenu(myScanner, milanesa, milanesaSizeInput, premiumToppingsB, "PremiumB");
                 }
 
             } catch (NumberFormatException e) {
@@ -513,7 +516,6 @@ public class HomeScreen {
             }
         }
 
-        milanesa.print();
         order.addItem(milanesa);
         System.out.println("Milanesa added to order.");
         newOrder(myScanner);
