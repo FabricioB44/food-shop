@@ -1,0 +1,43 @@
+====================================
+ORDER RECEIPT
+Date: 2026-12-03 10:50
+====================================
+
+MILANESAS
+------------------------------------
+Chicken Milanesa
+  • Size: Medium ($7.50)
+Premium Toppings:
+  • Ham w/ Extra ($3.00)
+Cheese Toppings:
+  • Provolone w/ Extra ($2.10)
+  • Mozzarella ($1.50)
+Spice Toppings:
+  • Gremolata ($0.00)
+Sauces:
+  • Chimichurri ($0.00)
+  • Mayonnaise ($0.00)
+Sandwich: 
+  • No
+
+Milanesa Total: $14.10
+------------------------------------
+
+DRINKS
+------------------------------------
+  • Manaos Cola Medium ($2.50) x2
+  • Paso de los Toros Large ($3.00) x1
+
+Drinks Total: $8.00
+------------------------------------
+
+SNACKS
+------------------------------------
+  • Mashed Potatoes ($1.50) x2
+
+Snacks Total: $3.00
+------------------------------------
+
+====================================
+ORDER TOTAL: $25.10
+====================================

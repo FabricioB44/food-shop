@@ -28,11 +28,11 @@ public class Order {
         return items.isEmpty();
     }
 
-    public void cancelOrder() {
+    public void clearOrder() {
         items.clear();
     }
 
-    public String getReceipt() {
+    public String getReceipt(LocalDateTime currentDateTime) {
 
         LocalDateTime now = LocalDateTime.now();
 

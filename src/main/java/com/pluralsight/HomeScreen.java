@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.time.LocalDateTime;
 import java.util.Scanner;
 
 public class HomeScreen {
@@ -95,7 +96,7 @@ public class HomeScreen {
                 case "3" -> addSideMenu(myScanner, snacks, "Snack");
                 case "4" -> checkOutMenu(myScanner);
                 case "0" -> {
-                    order.cancelOrder();
+                    order.clearOrder();
                     System.out.println("Order cancelled.");
                     return;
                 }
@@ -531,7 +532,9 @@ public class HomeScreen {
             return;
         }
 
-        System.out.println(order.getReceipt());
+        LocalDateTime receiptTime = LocalDateTime.now();
+
+        System.out.println(order.getReceipt(receiptTime));
 
         while (true) {
             System.out.println("Would you like to confirm your purchase?");
@@ -544,13 +547,14 @@ public class HomeScreen {
             switch (input.toUpperCase()) {
                 case "1" -> {
                     System.out.println("Purchase confirmed. Thank you for shopping with us!");
-                    order.cancelOrder();
+                    ReceiptFileManager.saveReceipt(order, receiptTime);
+                    order.clearOrder();
                 }
                 case "2" -> {
                     return;
                 }
                 case "0" -> {
-                    order.cancelOrder();
+                    order.clearOrder();
                     System.out.println("Order cancelled.");
                     return;
                 }

@@ -8,25 +8,21 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class ReceiptFileManager {
-    public void saveReceipt(Order order) {
+    public static void saveReceipt(Order order, LocalDateTime receiptTime) {
 
         try {
 
             Files.createDirectories(Path.of("receipts"));
 
             String fileName =
-                    LocalDateTime.now()
-                            .format(
-                                    DateTimeFormatter.ofPattern(
-                                            "yyyyMMdd-HHmmss"))
-                            + ".txt";
+                    receiptTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".txt";
 
             Path filePath =
                     Path.of("receipts", fileName);
 
             Files.writeString(
                     filePath,
-                    order.getReceipt()
+                    order.getReceipt(receiptTime)
             );
 
             System.out.println(
