@@ -44,7 +44,7 @@ and then have a receipt of their order printed out and saved internally as a .tx
 
 ## Project Diagram
 
-![Project diagram](images/MillionesaFoodAppDiagram.png)
+![Project diagram](images/MillionesaShopDiagram.png)
 
 ## Demo
 
