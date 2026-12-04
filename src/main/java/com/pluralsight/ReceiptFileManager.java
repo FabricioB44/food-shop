@@ -9,7 +9,6 @@ import java.time.format.DateTimeFormatter;
 
 public class ReceiptFileManager {
     public static void saveReceipt(Order order, LocalDateTime receiptTime) {
-
         try {
 
             Files.createDirectories(Path.of("receipts"));

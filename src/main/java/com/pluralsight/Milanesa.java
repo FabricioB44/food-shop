@@ -19,20 +19,8 @@ public class Milanesa implements OrderItem {
         addOns.add(addOn);
     }
 
-    public String getMilanesaType() {
-        return milanesaType;
-    }
-
     public int getSize() {
         return size;
-    }
-
-    public ArrayList<AddOn> getAddOns() {
-        return addOns;
-    }
-
-    public boolean isSandwich() {
-        return isSandwich;
     }
 
     public BigDecimal getIndividualPrice() {
