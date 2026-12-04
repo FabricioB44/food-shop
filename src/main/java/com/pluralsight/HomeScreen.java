@@ -67,7 +67,7 @@ public class HomeScreen {
         Scanner myScanner = new Scanner(System.in);
 
         while (true) {
-            System.out.println("\nWelcome to the Food APP! What would you like to do?");
+            System.out.println("\nWelcome to the Millonesa Food APP! What would you like to do?");
             System.out.println("1. New Order ➕");
             System.out.println("0. Exit \uD83D\uDC4B");
 
@@ -77,7 +77,7 @@ public class HomeScreen {
                 case "1" -> newOrder(myScanner);
                 case "0" -> {
                     myScanner.close();
-                    System.out.println("\nThank you for choosing us. Goodbye!");
+                    System.out.println("\nThank you for choosing Millonesa. Goodbye!");
                     return;
                 }
                 default -> System.out.println("\nInvalid option");
@@ -617,6 +617,7 @@ public class HomeScreen {
                     System.out.println("Purchase confirmed. Thank you for shopping with us!");
                     ReceiptFileManager.saveReceipt(order, receiptTime);
                     order.clearOrder();
+                    display();
                     return;
                 }
                 case "2" -> {

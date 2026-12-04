@@ -48,7 +48,25 @@ and then have a receipt of their order printed out and saved internally as a .tx
 
 ## Demo
 
+![Build Milanesa 1](images/BuildMilanesa1.png)
 
+![Build Milanesa 2](images/BuildMilanesa2.png)
+
+![Build Milanesa 3](images/BuildMilanesa3.png)
+
+![Buy Drink](images/BuyDrink.png)
+
+![Buy Snack](images/BuySnack.png)
+
+![Buy Snack](images/BuySnack.png)
+
+![Remove Item](images/RemoveItem.png)
+
+![Buy Signature Item](images/BuySignatureItem.png)
+
+![CheckOut 1](images/CheckOut1.png)
+
+![CheckOut 2](images/CheckOut2.png)
 
 ## A piece of code I am proud of
 
